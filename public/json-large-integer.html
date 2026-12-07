@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#282a36" />
+  <meta name="referrer" content="no-referrer" />
+  <title>JSON 大整数为什么会变？如何格式化而不丢精度？ | JSON 工作台</title>
+  <meta name="description" content="用两个相邻的 19 位 ID 复现 JavaScript 数字精度问题，并验证格式化后保留原始数字。" />
+  <link rel="canonical" href="https://json.aiworld.cool/json-large-integer.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/guide.css" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="JSON 工作台" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:url" content="https://json.aiworld.cool/json-large-integer.html" />
+  <meta property="og:title" content="JSON 大整数为什么会变？如何格式化而不丢精度？" />
+  <meta property="og:description" content="用两个相邻的 19 位 ID 复现 JavaScript 数字精度问题，并验证格式化后保留原始数字。" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://json.aiworld.cool/json-large-integer.html",
+  "url": "https://json.aiworld.cool/json-large-integer.html",
+  "name": "JSON 大整数为什么会变？如何格式化而不丢精度？",
+  "description": "用两个相邻的 19 位 ID 复现 JavaScript 数字精度问题，并验证格式化后保留原始数字。",
+  "inLanguage": "zh-CN",
+  "isPartOf": {
+    "@id": "https://json.aiworld.cool/#website"
+  },
+  "about": {
+    "@id": "https://json.aiworld.cool/#application"
+  }
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header>
+    <a class="brand" href="/">JSON 工作台</a>
+    <nav aria-label="网站导航"><a href="/guide.html">使用指南</a><a href="https://github.com/Bclound/jsonTools">项目源码</a></nav>
+  </header>
+  <main id="main">
+    <h1>JSON 大整数为什么会变？如何格式化而不丢精度？</h1>
+<p class="intro">接口长整型 ID 如果在 <code>JSON.parse()</code> 后变了，通常是因为它被转换成了 JavaScript <code>Number</code>。排查时先保留原始响应文本，再用不改写数字原文的格式化工具。</p>
+<section><h2>两个不同 ID，为什么解析成了相同的数？</h2>
+<pre><code id="large-input">{"ids":[9223372036854775806,9223372036854775807]}</code></pre>
+<p>普通 <code>JSON.parse()</code> 会把上面两个元素表示成相同的 <code>Number</code>。直接把原文粘贴到 JSON 工作台，选 2 空格并点击「格式化」，可以看见两个不同的数字：</p>
+<pre><code id="large-output">{
+  "ids": [
+    9223372036854775806,
+    9223372036854775807
+  ]
+}</code></pre>
+<p>也可以把这两个数字分别放入对比页的 <code>{"id":…}</code>。工作台会在 <code>$.id</code> 报告修改。</p></section>
+<section><h2>格式化能不能修复已经丢失的精度？</h2>
+<p>不能。JavaScript 最大安全整数是 <code>9007199254740991</code>（2⁵³ − 1）。工具保留的是收到的数字原文。请从网络请求的原始响应复制，别先用 <code>JSON.parse()</code> 再 <code>JSON.stringify()</code>。如果能控制接口、且 ID 不参与计算，可以和客户端约定用字符串传输，例如 <code>{"id":"9223372036854775807"}</code>。</p></section>
+    <p><a href="/">打开 JSON 编辑器</a> · <a href="/guide.html#privacy">本地处理与分享说明</a></p>
+    <nav class="contents" aria-label="相关实操"><a href="/json-diff-ignore-fields.html">JSON 对比如何忽略时间戳、指定字段和数组顺序？</a> · <a href="/json-string-unescape.html">带反斜杠的 JSON 字符串怎么展开？</a></nav>
+  </main>
+  <footer><a href="/guide.html">返回使用指南</a></footer>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# JSON 工作台
+
+> 免费的在线 JSON 格式化、校验、压缩和结构对比工具，无需登录。保留原始数字文本，支持交互结构图、JSONPath 以及 TypeScript 和 Zod 生成。
+
+普通编辑、搜索和对比在浏览器本地完成。主动分享会上传副本，链接有效期为 7 天；持有链接的人可访问。请勿分享口令或令牌。
+
+## 工具与说明
+
+- [JSON 工作台](https://json.aiworld.cool/): 编辑器、格式化、校验、结构图与对比入口。
+- [使用指南与常见问题](https://json.aiworld.cool/guide.html): 操作步骤、隐私说明和功能边界。
+
+## 接口调试示例
+
+- [JSON 大整数为什么会变？如何格式化而不丢精度？](https://json.aiworld.cool/json-large-integer.html): 用两个相邻的 19 位 ID 复现 JavaScript 数字精度问题，并验证格式化后保留原始数字。
+- [JSON 对比如何忽略时间戳、指定字段和数组顺序？](https://json.aiworld.cool/json-diff-ignore-fields.html): 用两份接口响应演示 JSON 结构对比：只忽略指定路径的 traceId，保留顶层追踪 ID 和业务状态变化。
+- [带反斜杠的 JSON 字符串怎么展开？](https://json.aiworld.cool/json-string-unescape.html): 区分整段转义 JSON 和字段内嵌套 JSON，演示如何格式化或局部展开，避免误改其他字符串。
+
+## Optional
+
+- [GitHub 源码](https://github.com/Bclound/jsonTools): 功能实现、测试与问题反馈。

@@ -16,7 +16,11 @@
 
 ## 搜索与 AI 可发现性
 
-首页的应用元信息、页头和帮助说明直接写入 HTML；`public/guide.html` 提供无需 JavaScript 的使用说明、示例与数据处理说明。`public/robots.txt` 开放公开页面抓取并排除 `/api/`，`public/sitemap.xml` 只列出首页和指南。分享 API 保留 `X-Robots-Tag: noindex, nofollow`，分享内容不进入站点地图。更换正式域名或新增公开页面时，同步更新这些文件中的 canonical、结构化数据和站点地图。上线后可将站点地图提交到 Google Search Console 与 Bing Webmaster Tools，并观察收录和引用数据。
+首页保留编辑器入口。使用指南和三篇接口调试实操由静态 HTML 提供：[大整数精度](https://json.aiworld.cool/json-large-integer.html)、[忽略字段的结构对比](https://json.aiworld.cool/json-diff-ignore-fields.html)、[展开转义 JSON](https://json.aiworld.cool/json-string-unescape.html)，关闭 JavaScript 仍可阅读。
+
+public/robots.txt 允许抓取公开页面并排除 /api/；分享 API 保留 X-Robots-Tag: noindex, nofollow。站点地图只列正式域名下的公开 HTML，public/llms.txt 另作可选的纯文本资料索引；两者都不收录分享链接。新增页面时同步检查 canonical、站点地图、指南入口与资料索引。
+
+上线后确认新 URL 返回对应正文、/llms.txt 返回纯文本而非 SPA 首页；在 Google Search Console 和 Bing Webmaster Tools 提交或刷新站点地图，检查新 URL 的抓取与收录。llms.txt 不是 Google AI 搜索收录要求，收录也不保证被 AI 答案引用。
 
 ## 本地运行
 

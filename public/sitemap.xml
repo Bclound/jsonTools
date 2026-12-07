@@ -2,4 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://json.aiworld.cool/</loc></url>
   <url><loc>https://json.aiworld.cool/guide.html</loc></url>
+  <url><loc>https://json.aiworld.cool/json-large-integer.html</loc></url>
+  <url><loc>https://json.aiworld.cool/json-diff-ignore-fields.html</loc></url>
+  <url><loc>https://json.aiworld.cool/json-string-unescape.html</loc></url>
 </urlset>

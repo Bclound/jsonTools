@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#282a36" />
+  <meta name="referrer" content="no-referrer" />
+  <title>带反斜杠的 JSON 字符串怎么展开？ | JSON 工作台</title>
+  <meta name="description" content="区分整段转义 JSON 和字段内嵌套 JSON，演示如何格式化或局部展开，避免误改其他字符串。" />
+  <link rel="canonical" href="https://json.aiworld.cool/json-string-unescape.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/guide.css" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="JSON 工作台" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:url" content="https://json.aiworld.cool/json-string-unescape.html" />
+  <meta property="og:title" content="带反斜杠的 JSON 字符串怎么展开？" />
+  <meta property="og:description" content="区分整段转义 JSON 和字段内嵌套 JSON，演示如何格式化或局部展开，避免误改其他字符串。" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://json.aiworld.cool/json-string-unescape.html",
+  "url": "https://json.aiworld.cool/json-string-unescape.html",
+  "name": "带反斜杠的 JSON 字符串怎么展开？",
+  "description": "区分整段转义 JSON 和字段内嵌套 JSON，演示如何格式化或局部展开，避免误改其他字符串。",
+  "inLanguage": "zh-CN",
+  "isPartOf": {
+    "@id": "https://json.aiworld.cool/#website"
+  },
+  "about": {
+    "@id": "https://json.aiworld.cool/#application"
+  }
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header>
+    <a class="brand" href="/">JSON 工作台</a>
+    <nav aria-label="网站导航"><a href="/guide.html">使用指南</a><a href="https://github.com/Bclound/jsonTools">项目源码</a></nav>
+  </header>
+  <main id="main">
+    <h1>带反斜杠的 JSON 字符串怎么展开？</h1>
+<p class="intro">整段输入如果是包在引号里的 JSON 对象或数组字符串，直接格式化。如果只有一个字段里装了 JSON，只展开那个字段，不要全局删除反斜杠。</p>
+<section><h2>整段响应是 JSON 字符串</h2>
+<pre><code id="escaped-input">"{\"shop\":{\"id\":9223372036854775807},\"labels\":[\"new\"]}"</code></pre>
+<p>在编辑器粘贴原文，选 2 空格并点击「格式化」，或双击这一行。结果展开为对象，长整型 ID 保持原样：</p>
+<pre><code id="escaped-output">{
+  "shop": {
+    "id": 9223372036854775807
+  },
+  "labels": [
+    "new"
+  ]
+}</code></pre></section>
+<section><h2>只有 payload 字段需要展开</h2>
+<pre><code id="embedded-input">{"payload":"{\"id\":9223372036854775807}","note":"第一行\n第二行"}</code></pre>
+<p>普通格式化不会改变嵌套字符串的类型。点击 <code>payload</code> 值旁边的「展开 JSON」，只把 <code>payload</code> 转为对象；<code>note</code> 仍是字符串。如果接口要求该字段是字符串，不要展开；如果点错，可以撤销。</p>
+<p>别全局替换 <code>\"</code> 或 <code>\\</code>，这些可能是引号或路径的合法转义。日志或请求片段不是完整 JSON 时，可以先用「工具 → 修复 / 提取 JSON」，再检查结果。</p></section>
+    <p><a href="/">打开 JSON 编辑器</a> · <a href="/guide.html#privacy">本地处理与分享说明</a></p>
+    <nav class="contents" aria-label="相关实操"><a href="/json-large-integer.html">JSON 大整数为什么会变？如何格式化而不丢精度？</a> · <a href="/json-diff-ignore-fields.html">JSON 对比如何忽略时间戳、指定字段和数组顺序？</a></nav>
+  </main>
+  <footer><a href="/guide.html">返回使用指南</a></footer>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#282a36" />
+  <meta name="referrer" content="no-referrer" />
+  <title>JSON 对比如何忽略时间戳、指定字段和数组顺序？ | JSON 工作台</title>
+  <meta name="description" content="用两份接口响应演示 JSON 结构对比：只忽略指定路径的 traceId，保留顶层追踪 ID 和业务状态变化。" />
+  <link rel="canonical" href="https://json.aiworld.cool/json-diff-ignore-fields.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/guide.css" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="JSON 工作台" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:url" content="https://json.aiworld.cool/json-diff-ignore-fields.html" />
+  <meta property="og:title" content="JSON 对比如何忽略时间戳、指定字段和数组顺序？" />
+  <meta property="og:description" content="用两份接口响应演示 JSON 结构对比：只忽略指定路径的 traceId，保留顶层追踪 ID 和业务状态变化。" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://json.aiworld.cool/json-diff-ignore-fields.html",
+  "url": "https://json.aiworld.cool/json-diff-ignore-fields.html",
+  "name": "JSON 对比如何忽略时间戳、指定字段和数组顺序？",
+  "description": "用两份接口响应演示 JSON 结构对比：只忽略指定路径的 traceId，保留顶层追踪 ID 和业务状态变化。",
+  "inLanguage": "zh-CN",
+  "isPartOf": {
+    "@id": "https://json.aiworld.cool/#website"
+  },
+  "about": {
+    "@id": "https://json.aiworld.cool/#application"
+  }
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header>
+    <a class="brand" href="/">JSON 工作台</a>
+    <nav aria-label="网站导航"><a href="/guide.html">使用指南</a><a href="https://github.com/Bclound/jsonTools">项目源码</a></nav>
+  </header>
+  <main id="main">
+    <h1>JSON 对比如何忽略时间戳、指定字段和数组顺序？</h1>
+<p class="intro">JSON 工作台的结构对比可以忽略会变的时间戳或追踪 ID，只看需要的差异。对象字段顺序默认忽略；只有数组确实无序时，才勾选「忽略数组顺序」。</p>
+<section><h2>只忽略数组项里的 traceId</h2>
+<p>把下面两行分别粘贴到「原始 JSON」和「目标 JSON」：</p>
+<pre><code id="diff-left">{"traceId":"batch-a","enabled":true,"data":[{"id":1,"traceId":"a1"}],"tags":["read","write"]}</code></pre>
+<pre><code id="diff-right">{"tags":["write","read"],"data":[{"id":1,"traceId":"b1"}],"enabled":false,"traceId":"batch-b"}</code></pre>
+<p>在「忽略字段」填 <code>$.data[*].traceId</code>，再勾选「忽略数组顺序」。结果保留 <code>$.traceId</code> 和 <code>$.enabled</code> 两项修改。若把规则换成 <code>traceId</code>，任意层级的同名字段都会被忽略，只剩 <code>enabled</code> 的修改。时间戳同理：若只想忽略 <code>meta</code> 里的时间戳，就填 <code>$.meta.timestamp</code>，而不是 <code>timestamp</code>。</p></section>
+<section><h2>什么时候不要忽略数组顺序？</h2>
+<p>步骤、排行榜和按优先级执行的规则仍应按索引对比。即使忽略数组顺序，<code>["read","read","write"]</code> 也不等于 <code>["read","write"]</code>，因为重复项的数量不同。无序数组中未匹配的元素按新增、删除显示，不会按 <code>id</code> 自动配对。</p></section>
+    <p><a href="/#diff">打开 JSON 对比</a> · <a href="/guide.html#privacy">本地处理与分享说明</a></p>
+    <nav class="contents" aria-label="相关实操"><a href="/json-large-integer.html">JSON 大整数为什么会变？如何格式化而不丢精度？</a> · <a href="/json-string-unescape.html">带反斜杠的 JSON 字符串怎么展开？</a></nav>
+  </main>
+  <footer><a href="/guide.html">返回使用指南</a></footer>
+</body>
+</html>
