@@ -92,13 +92,17 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .app-brand { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--foreground); }
 .app-brand .icon { width: 20px; height: 20px; color: var(--key); }
 .tool-tabs { display: flex; height: 100%; gap: 0; }
-.tool-tabs button { padding: 0 18px; background: var(--panel); color: var(--subtle); font-size: 13px; border-top: 2px solid transparent; border-right: 1px solid var(--border); }
-.tool-tabs button.active { color: var(--button-text); border-top-color: var(--accent); background: var(--editor-bg); font-weight: 500; }
-.tool-tabs button:hover { background: var(--hover); }
+.tool-tabs a { display: flex; align-items: center; white-space: nowrap; padding: 0 18px; background: var(--panel); color: var(--subtle); font-size: 13px; border-top: 2px solid transparent; border-right: 1px solid var(--border); }
+.tool-tabs a.active { color: var(--button-text); border-top-color: var(--accent); background: var(--editor-bg); font-weight: 500; }
+.tool-tabs a:hover { background: var(--hover); }
 .header-actions { margin-left: auto; display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 11px; }
 .header-actions > a { white-space: nowrap; }
 .header-actions > a:hover, .help-section a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
 .tool-content { padding: 0; }
+.tool-info { width: min(100%, 960px); margin: 0 auto; padding: 24px 16px 32px; color: var(--foreground); font-size: 14px; line-height: 1.65; }
+.tool-info h2 { font-size: 18px; margin: 0 0 8px; }
+.tool-info p { margin: 8px 0; }
+.tool-info a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
 .workbench { background: var(--editor-bg); border: 1px solid var(--border); border-radius: 0; overflow: hidden; }
 .editor-workbench { display: flex; flex-direction: column; height: calc(100dvh - 42px); min-height: 430px; }
 .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 12px; border-bottom: 1px solid var(--border); background: var(--editor-bg); }
@@ -323,7 +327,7 @@ dialog::backdrop { background: var(--backdrop); }
   .graph-heading { min-height: 31px; padding-inline: 9px; }
 
   .app-header { height: 42px; padding: 0 10px; gap: 12px; }
-  .tool-tabs button { padding: 0 13px; font-size: 12px; }
+  .tool-tabs a { display: flex; align-items: center; white-space: nowrap; padding: 0 13px; font-size: 12px; }
   .tool-content { padding: 0; }
   .editor-workbench { height: calc(100dvh - 42px); }
   .toolbar { flex-wrap: wrap; gap: 8px; padding: 8px; }

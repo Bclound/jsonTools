@@ -50,7 +50,7 @@
 <p>在「忽略字段」填 <code>$.data[*].traceId</code>，再勾选「忽略数组顺序」。结果保留 <code>$.traceId</code> 和 <code>$.enabled</code> 两项修改。若把规则换成 <code>traceId</code>，任意层级的同名字段都会被忽略，只剩 <code>enabled</code> 的修改。时间戳同理：若只想忽略 <code>meta</code> 里的时间戳，就填 <code>$.meta.timestamp</code>，而不是 <code>timestamp</code>。</p></section>
 <section><h2>什么时候不要忽略数组顺序？</h2>
 <p>步骤、排行榜和按优先级执行的规则仍应按索引对比。即使忽略数组顺序，<code>["read","read","write"]</code> 也不等于 <code>["read","write"]</code>，因为重复项的数量不同。无序数组中未匹配的元素按新增、删除显示，不会按 <code>id</code> 自动配对。</p></section>
-    <p><a href="/#diff">打开 JSON 对比</a> · <a href="/guide.html#privacy">本地处理与分享说明</a></p>
+    <p><a href="/json-diff.html">打开 JSON 对比</a> · <a href="/guide.html#privacy">本地处理与分享说明</a></p>
     <nav class="contents" aria-label="相关实操"><a href="/json-large-integer.html">JSON 大整数为什么会变？如何格式化而不丢精度？</a> · <a href="/json-string-unescape.html">带反斜杠的 JSON 字符串怎么展开？</a></nav>
   </main>
   <footer><a href="/guide.html">返回使用指南</a></footer>

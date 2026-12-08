@@ -39,7 +39,7 @@
   <a class="skip-link" href="#main">跳到正文</a>
   <header>
     <a class="brand" href="/">JSON 工作台</a>
-    <nav aria-label="工具入口"><a href="/">打开编辑器</a><a href="/#diff">打开对比</a><a href="https://github.com/Bclound/jsonTools">项目源码</a></nav>
+    <nav aria-label="工具入口"><a href="/">打开编辑器</a><a href="/json-diff.html">打开对比</a><a href="https://github.com/Bclound/jsonTools">项目源码</a></nav>
   </header>
   <main id="main">
     <h1>JSON 工作台使用指南</h1>
@@ -76,7 +76,7 @@
       <pre><code>{"timestamp":1700000060,"status":"done","id":9223372036854775807}</code></pre>
       <p>在「忽略字段」输入 <code>timestamp</code>，结果只保留 <code>$.status</code> 从 <code>pending</code> 到 <code>done</code> 的修改。可以用逗号分隔多个字段，例如 <code>timestamp, requestId</code>；普通字段名匹配任意层级，以 <code>$</code> 开头则按路径匹配，例如 <code>$.data[*].traceId</code>。</p>
       <p>忽略数组顺序时，未匹配元素列为新增和删除，不猜测相似对象之间的对应关系。含重复键的 JSON 可以校验和格式化，但需要先消除重复键才能对比。</p>
-      <p><a href="/#diff">打开 JSON 结构对比</a></p>
+      <p><a href="/json-diff.html">打开 JSON 结构对比</a></p>
     </section>
 
     <section aria-labelledby="search">

@@ -4,7 +4,7 @@
 
 ## 在线试用
 
-**[打开 JSON 工作台](https://json.aiworld.cool/)** · [使用指南与常见问题](https://json.aiworld.cool/guide.html) · 无需注册或登录，打开即可使用。
+**[打开 JSON 工作台](https://json.aiworld.cool/)** · [JSON 在线对比](https://json.aiworld.cool/json-diff.html) · [使用指南与常见问题](https://json.aiworld.cool/guide.html) · 无需注册或登录，打开即可使用。
 
 在「编辑器」中粘贴 JSON，即可格式化、校验、搜索并查看结构图；切换到「对比」，粘贴两份 JSON 后会自动列出结构差异。
 

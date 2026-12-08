@@ -14,6 +14,7 @@ import { createTools } from './tools.js';
 import { repairText } from './tools-core.js';
 import { parseDocument, formatDocument } from './core.js';
 import { inject } from '@vercel/analytics';
+import { initialTool } from './tool-entry.js';
 
 if (import.meta.env.PROD && import.meta.env.VITE_VERCEL_ENV) {
   inject({
@@ -270,7 +271,7 @@ splitter.onkeydown = event => {
     setSplit(Number(splitter.getAttribute('aria-valuenow')) + (event.key === 'ArrowLeft' ? -3 : 3));
   }
 };
-function showPage(page) {
+function showPage(page, syncUrl = true) {
   state.page = page;
   $('#editor-page').hidden = page !== 'editor';
   $('#diff-page').hidden = page !== 'diff';
@@ -280,7 +281,7 @@ function showPage(page) {
     if (item === page) button.setAttribute('aria-current', 'page'); else button.removeAttribute('aria-current');
   }
   if (page === 'diff') scheduleComparison();
-  if (!isShareView) history.replaceState(null, '', `#${page}`);
+  if (syncUrl && !isShareView) history.replaceState(null, '', `#${page}`);
   for (const doc of Object.values(docs)) doc.view.requestMeasure();
 }
 function saveBlob(text, filename) {
@@ -450,8 +451,14 @@ for (const side of ['left', 'right']) {
 }
 for (const kind of ['all', 'added', 'removed', 'changed']) actions[`filter-${kind}`] = () => { state.filter = kind; filterDiff(); };
 document.addEventListener('click', event => {
-  const action = event.target.closest('[data-action]')?.dataset.action;
-  if (action && actions[action]) actions[action]();
+  const control = event.target.closest('[data-action]');
+  const action = control?.dataset.action;
+  if (!action || !actions[action]) return;
+  if (control.tagName === 'A') {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+  }
+  actions[action]();
 });
 $('#indent').onchange = event => { state.indent = Number(event.target.value); for (const doc of Object.values(docs)) doc.view.setIndent(state.indent); };
 $('#diff-search').oninput = event => { state.diffQuery = event.target.value; filterDiff(); };
@@ -466,7 +473,7 @@ window.addEventListener('keydown', event => {
 });
 window.addEventListener('dragover', event => { if (event.dataTransfer.types.includes('Files')) event.preventDefault(); });
 window.addEventListener('drop', event => { if (event.dataTransfer.files.length) event.preventDefault(); });
-if (location.hash === '#diff') showPage('diff');
+showPage(initialTool(document.body.dataset.toolEntry, location.hash), false);
 
 const sharing = createSharing({
   dialog: $('#share-dialog'), getText: () => getText('editor'), validate: () => ensureDoc('editor'), toast,

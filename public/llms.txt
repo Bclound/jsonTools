@@ -6,7 +6,8 @@
 
 ## 工具与说明
 
-- [JSON 工作台](https://json.aiworld.cool/): 编辑器、格式化、校验、结构图与对比入口。
+- [JSON 工作台](https://json.aiworld.cool/): 编辑器、格式化、校验、压缩与结构图。
+- [JSON 在线对比](https://json.aiworld.cool/json-diff.html): 输入两份 JSON，对比结构差异并忽略指定字段。
 - [使用指南与常见问题](https://json.aiworld.cool/guide.html): 操作步骤、隐私说明和功能边界。
 
 ## 接口调试示例
